@@ -12,4 +12,3 @@ __pycache__/
 .streamlit/secrets.toml
 
 # Generated report
-weekly_report.csv

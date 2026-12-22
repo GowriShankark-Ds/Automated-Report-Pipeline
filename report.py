@@ -1,6 +1,8 @@
 import pandas as pd
 import numpy as np
 from pathlib import Path
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 # Project directory
 BASE_DIR = Path(__file__).resolve().parent
@@ -129,17 +131,23 @@ def generate_report():
     # Generate weekly report
     weekly_report = pd.DataFrame({
 
-        "total_transactions": [len(sales)],
+    "total_transactions": [len(sales)],
 
-        "total_units_sold": [
-            sales["quantity"].sum()
-        ],
+    "total_units_sold": [
+        sales["quantity"].sum()
+    ],
 
-        "total_revenue": [total_revenue],
+    "total_revenue": [total_revenue],
 
-        "total_profit": [total_profit]
+    "total_profit": [total_profit],
 
-    })
+    "generated_at": [
+        datetime.now(
+            ZoneInfo("Asia/Kolkata")
+        ).strftime("%Y-%m-%d %H:%M:%S")
+    ]
+
+})
 
     # Save report
     weekly_report.to_csv(
