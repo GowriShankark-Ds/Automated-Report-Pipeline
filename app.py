@@ -1,5 +1,6 @@
 import streamlit as st
 import pandas as pd
+from pathlib import Path
 from report import load_sales_data
 
 # ---------------- PAGE CONFIGURATION ----------------
@@ -10,7 +11,9 @@ st.set_page_config(
     layout="wide"
 )
 
-# ---------------- LOAD DATA ----------------
+BASE_DIR = Path(__file__).resolve().parent
+
+# ---------------- LOAD SALES DATA ----------------
 
 @st.cache_data
 def get_sales_data():
@@ -19,8 +22,21 @@ def get_sales_data():
 
 try:
     sales = get_sales_data()
+
 except Exception as error:
     st.error(f"Unable to load sales data: {error}")
+    st.stop()
+
+
+# ---------------- LOAD WEEKLY REPORT ----------------
+
+try:
+    latest_report = pd.read_csv(
+        BASE_DIR / "weekly_report.csv"
+    )
+
+except Exception as error:
+    st.error(f"Unable to load weekly report: {error}")
     st.stop()
 
 
@@ -47,6 +63,43 @@ st.caption(
 st.divider()
 
 
+# ---------------- LATEST GENERATED REPORT ----------------
+
+st.subheader("📅 Latest Generated Report")
+
+if not latest_report.empty:
+
+    latest = latest_report.iloc[0]
+
+    col1, col2, col3, col4 = st.columns(4)
+
+    col1.metric(
+        "Report Revenue",
+        f"₹{latest['total_revenue']:,.2f}"
+    )
+
+    col2.metric(
+        "Report Profit",
+        f"₹{latest['total_profit']:,.2f}"
+    )
+
+    col3.metric(
+        "Transactions",
+        int(latest["total_transactions"])
+    )
+
+    col4.metric(
+        "Units Sold",
+        int(latest["total_units_sold"])
+    )
+
+    st.caption(
+        f"Last generated: {latest['generated_at']} IST"
+    )
+
+st.divider()
+
+
 # ---------------- SIDEBAR FILTERS ----------------
 
 st.sidebar.title("Dashboard Filters")
@@ -69,13 +122,20 @@ selected_products = st.sidebar.multiselect(
     default=products
 )
 
+
+# ---------------- DATE FILTER LOGIC ----------------
+
 if isinstance(date_range, (tuple, list)):
+
     if len(date_range) == 2:
         start_date, end_date = date_range
+
     elif len(date_range) == 1:
         start_date = end_date = date_range[0]
+
     else:
         start_date, end_date = min_date, max_date
+
 else:
     start_date = end_date = date_range
 
@@ -108,8 +168,7 @@ profit_margin = (
     if total_revenue != 0 else 0
 )
 
-
-st.subheader("Business Overview")
+st.subheader("💼 Business Overview")
 
 col1, col2, col3, col4 = st.columns(4)
 
@@ -125,7 +184,7 @@ col2.metric(
 
 col3.metric(
     "Units Sold",
-    f"{total_units:,}"
+    total_units
 )
 
 col4.metric(
@@ -155,7 +214,6 @@ st.line_chart(
     y_label="Amount (₹)"
 )
 
-
 st.divider()
 
 
@@ -173,7 +231,6 @@ product_summary = (
 col1, col2 = st.columns(2)
 
 with col1:
-
     st.write("Revenue by Product")
 
     st.bar_chart(
@@ -182,7 +239,6 @@ with col1:
     )
 
 with col2:
-
     st.write("Profit by Product")
 
     st.bar_chart(
@@ -199,11 +255,10 @@ st.success(
     f"Top performing product by revenue: {top_product}"
 )
 
-
 st.divider()
 
 
-# ---------------- SALES TABLE ----------------
+# ---------------- SALES RECORDS ----------------
 
 st.subheader("📋 Detailed Sales Records")
 
@@ -219,7 +274,9 @@ display_data = filtered_sales[
     ]
 ].copy()
 
-display_data["date"] = display_data["date"].dt.strftime("%Y-%m-%d")
+display_data["date"] = (
+    display_data["date"].dt.strftime("%Y-%m-%d")
+)
 
 st.dataframe(
     display_data.style.format({
@@ -241,11 +298,9 @@ col1, col2 = st.columns(2)
 
 with col1:
 
-    csv_data = display_data.to_csv(index=False)
-
     st.download_button(
         "Download Sales Data",
-        csv_data,
+        display_data.to_csv(index=False),
         file_name="sales_data_report.csv",
         mime="text/csv"
     )
@@ -273,5 +328,6 @@ with col2:
 st.divider()
 
 st.caption(
-    "Automated Sales Reporting System | Built with Python, Pandas and Streamlit"
+    "Automated Sales Reporting System | "
+    "Built with Python, Pandas and Streamlit"
 )
