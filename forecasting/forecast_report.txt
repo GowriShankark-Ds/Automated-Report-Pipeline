@@ -1,0 +1,74 @@
+
+WEEKLY BUSINESS SALES FORECAST
+==========================================
+
+BUSINESS: Electronics Retail Store
+
+FORECAST PERIOD
+------------------------------------------
+Upcoming week ending: 2026-12-27
+
+1. EXECUTIVE SUMMARY
+------------------------------------------
+The business is expected to generate approximately
+INR 72,800.00 in revenue next week.
+
+2. RECENT SALES PERFORMANCE
+------------------------------------------
+Historical weeks analysed: 12
+
+Last week's revenue:
+INR 74,800.00
+
+Four-week average revenue:
+INR 72,800.00
+
+3. FORECAST RESULTS
+------------------------------------------
+Predicted revenue: INR 72,800.00
+
+Expected change from last week: -2.67%
+
+4. BACKTESTING RESULTS
+------------------------------------------
+Historical test periods: 8
+
+Mean Absolute Error (MAE):
+INR 2,700.00
+
+Mean Absolute Percentage Error (MAPE):
+3.81%
+
+The backtest estimates how far historical predictions
+were from actual revenue.
+
+5. RECOMMENDATIONS FOR THE OWNER
+------------------------------------------
+- Use the forecast as a starting point for inventory planning.
+- Monitor actual revenue against predicted revenue.
+- Avoid major purchasing decisions based on one forecast.
+- Update the forecast every week with new sales data.
+
+6. FORECASTING METHOD
+------------------------------------------
+Method: Four-Week Moving Average.
+
+The model calculates the average revenue of the
+latest four weeks to estimate the following week.
+
+7. FORECAST LIMITATIONS
+------------------------------------------
+This is a basic statistical forecasting model.
+
+It does not account for seasonality, promotions,
+market changes or unexpected customer demand.
+
+The backtesting results are based on illustrative
+sample data and do not establish real business accuracy.
+
+The historical dataset contains illustrative sample
+data, not verified business records.
+
+==========================================
+Prepared using Python, Pandas and Matplotlib.
+END OF REPORT
